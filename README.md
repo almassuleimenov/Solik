@@ -2,6 +2,7 @@
 
 Личный трекер развития для iPhone в стиле Solo Leveling: ежедневные квесты, опыт, ранги, штрафы, боссы. Flutter, данные только на устройстве, без серверов и аналитики.
 
+- Версия для Telegram (Next.js): [miniapp/README.md](miniapp/README.md)
 - Установка и обновление: [docs/INSTALL.md](docs/INSTALL.md)
 - Дизайн: [DESIGN.md](DESIGN.md)
 

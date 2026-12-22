@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-22T12:04:42.255Z",
+        "reason": "DESIGN.md: project typeface, sourced from the Marble Imaging reference in the existing design direction"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-22T12:04:42.835Z",
+        "reason": "DESIGN.md: project typeface, sourced from the Marble Imaging reference in the existing design direction"
+      }
+    ]
+  }
+}
