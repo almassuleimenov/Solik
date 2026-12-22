@@ -44,12 +44,6 @@ export async function request(action: Action): Promise<{ state: State; result: u
   } catch {
     throw new ApiError("Нет связи. Изменение не сохранено.", 0);
   }
-  if (response.status === 401) {
-    throw new ApiError(
-      webApp() ? "Доступ истёк. Закрой приложение и открой его снова из чата." : "Открой Систему из чата с ботом в Telegram.",
-      401,
-    );
-  }
   const json = (await response.json().catch(() => ({}))) as { state?: State; result?: unknown; error?: string };
   if (!response.ok || !json.state) throw new ApiError(json.error ?? "Сервер не ответил. Попробуй ещё раз.", response.status);
   loadedAt = Date.now();

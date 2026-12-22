@@ -2,7 +2,7 @@ import type { Client } from "@libsql/client";
 import { describeEvent, type SystemEvent } from "@/domain/events";
 import { quickLogs, statusText, type Planned } from "@/domain/notifications";
 import type { World } from "@/domain/world";
-import { ownerId } from "./auth";
+import { botToken, ownerId } from "./auth";
 import { getMeta, setMeta } from "./store";
 
 export type TelegramResult<T> = { ok: true; result: T } | { ok: false; code: number; description: string };
@@ -14,7 +14,7 @@ export interface Button {
 
 /** Вызов Bot API. Не бросает: сбой Telegram не должен ломать запись квеста. */
 export async function callTelegram<T = unknown>(method: string, body: object | FormData): Promise<TelegramResult<T>> {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const token = botToken();
   if (!token) return { ok: false, code: 0, description: "TELEGRAM_BOT_TOKEN не задан" };
   try {
     const form = body instanceof FormData;

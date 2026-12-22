@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { actionSchema } from "@/server/actions";
-import { isOwnerRequest } from "@/server/auth";
+import { accessProblem } from "@/server/auth";
 import { database } from "@/server/db";
 import { denied, failure } from "@/server/respond";
 import { runAction } from "@/server/service";
@@ -8,7 +8,8 @@ import { runAction } from "@/server/service";
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
-  if (!isOwnerRequest(request)) return denied();
+  const problem = accessProblem(request);
+  if (problem) return denied(problem);
   try {
     const action = actionSchema.parse(await request.json());
     const timezone = request.headers.get("x-timezone") ?? undefined;

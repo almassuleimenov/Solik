@@ -11,4 +11,4 @@ export function failure(error: unknown): Response {
   return Response.json({ error: "Сервер не справился с запросом. Попробуй ещё раз." }, { status: 500 });
 }
 
-export const denied = () => Response.json({ error: "Нет доступа." }, { status: 401 });
+export const denied = (error = "Нет доступа.") => Response.json({ error }, { status: 401 });

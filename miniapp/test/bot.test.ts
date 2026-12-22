@@ -182,13 +182,13 @@ describe("подпись Telegram", () => {
   const fields = { auth_date: String(now.getTime() / 1000 - 60), user: '{"id":42,"first_name":"Имя & Ко"}', query_id: "x" };
 
   it("верная принимается, подделка, чужой токен и старая — нет", () => {
-    expect(verifyInitData(sign(fields), token, now)).toBe(42);
-    expect(verifyInitData(sign(fields).replace("42", "43"), token, now)).toBeNull();
-    expect(verifyInitData(sign(fields, "2:other"), token, now)).toBeNull();
-    expect(verifyInitData(sign({ ...fields, auth_date: String(now.getTime() / 1000 - 90_000) }), token, now)).toBeNull();
-    expect(verifyInitData(sign({ user: fields.user }), token, now)).toBeNull();
-    expect(verifyInitData(sign(fields, ""), "", now)).toBeNull();
-    expect(verifyInitData("", token, now)).toBeNull();
+    expect(verifyInitData(sign(fields), token, now)).toEqual({ user: 42 });
+    expect(verifyInitData(sign(fields).replace("42", "43"), token, now)).toEqual({ problem: "signature" });
+    expect(verifyInitData(sign(fields, "2:other"), token, now)).toEqual({ problem: "signature" });
+    expect(verifyInitData(sign({ ...fields, auth_date: String(now.getTime() / 1000 - 90_000) }), token, now)).toEqual({ problem: "expired" });
+    expect(verifyInitData(sign({ user: fields.user }), token, now)).toEqual({ problem: "expired" });
+    expect(verifyInitData(sign(fields, ""), "", now)).toEqual({ problem: "signature" });
+    expect(verifyInitData("", token, now)).toEqual({ problem: "signature" });
   });
   it("пустой секрет не подходит ни к чему", () => {
     expect([sameSecret("", ""), sameSecret("a", "a"), sameSecret("a", "b")]).toEqual([false, true, false]);
